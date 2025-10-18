@@ -1,0 +1,136 @@
+
+:root{
+    --bg: #f0f0f0;
+    --card-bg: #ffffff;
+    --text: #333333;
+    --accent: #820005; /* color principal */
+    --button: #007BFF;
+    --button-hover: #0056b3;
+}
+
+*{box-sizing:border-box}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: var(--text);
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 20px 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--accent);
+    margin: 0 0 16px 0;
+    font-size: 1.5rem;
+}
+
+.question-container {
+    margin-bottom: 18px;
+}
+
+.question {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    text-align: left;
+    line-height: 1.5;
+    color: #222;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo de cada opción */
+.option {
+    background-color: #e9ecef;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.18s, border-color 0.18s, transform 0.12s;
+    user-select: none;
+    font-size: 0.98rem;
+}
+
+.option:hover {
+    background-color: #d8e1e7;
+    transform: translateY(-2px);
+}
+
+.option.correct {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.option.incorrect {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+/* Al desactivar (tras responder) */
+.option[aria-disabled="true"] {
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+/* Contenedor de puntuación */
+#score-container {
+    margin-top: 18px;
+    font-size: 1.25rem;
+    color: #2e7d32;
+    display: none;
+}
+
+/* Botones generales */
+button {
+    background-color: var(--button);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.18s, transform 0.08s;
+    margin-top: 14px;
+}
+
+button:hover { background-color: var(--button-hover); transform: translateY(-2px); }
+
+/* Next button hidden por defecto; se muestra con JS */
+#next-button { display: none; }
+
+/* Mejor legibilidad en móviles */
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+        border-radius: 10px;
+    }
+    h1 { font-size: 1.2rem; }
+    .question { font-size: 1rem; }
+    .option { padding: 14px; font-size: 1rem; border-radius: 10px; }
+    button { width: 100%; padding: 14px; font-size: 1rem; border-radius: 10px; }
+}
+
+/* Ajustes para dispositivos más grandes */
+@media (min-width: 900px) {
+    .container { padding: 28px 40px; }
+    h1 { font-size: 1.8rem; }
+}

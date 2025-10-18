@@ -1,0 +1,244 @@
+// ...existing code...
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Preguntas sobre NTIC y Educación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Juego de Preguntas sobre NTIC y Educación</h1>
+    <div class="question-container">
+        <div id="question-text" class="question"></div>
+        <div id="options-container" class="options"></div>
+    </div>
+    <div id="score-container">
+        Tu puntuación: <span id="score">0</span> / <span id="total-questions">0</span>
+    </div>
+    <button id="next-button">Siguiente Pregunta</button>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "¿Cuál es el principal aporte de las NTIC en la educación?",
+            options: [
+                "Reemplazar completamente a los docentes",
+                "Facilitar el acceso a información, la comunicación y el aprendizaje colaborativo",
+                "Eliminar la necesidad de libros impresos",
+                "Aumentar el tiempo de los estudiantes frente a pantallas"
+            ],
+            correctAnswer: 1
+        },
+        {
+            question: "Un docente que consulta estrategias pedagógicas en el portal Colombia Aprende está utilizando el programa como:",
+            options: [
+                "Un medio para reemplazar totalmente su rol en el aula",
+                "Una herramienta de control administrativo",
+                "Un sistema de notas y calificaciones automáticas",
+                "Un espacio de formación y acompañamiento para mejorar su práctica educativa"
+            ],
+            correctAnswer: 3
+        },
+        {
+            question: "¿Cuál es una diferencia clave entre TIC y NTIC?",
+            options: [
+                "Las NTIC incorporan innovaciones como la inteligencia artificial, la nube y la realidad aumentada",
+                "Las NTIC son más costosas y de difícil acceso",
+                "Las NTIC se limitan al uso de la televisión educativa",
+                "Las NTIC sustituyen por completo la educación"
+            ],
+            correctAnswer: 0
+        },
+        {
+            question: "¿Quiénes se benefician del programa Colombia Aprende?",
+            options: [
+                "Los proveedores privados de contenidos digitales",
+                "Solo los rectores y directivos de instituciones",
+                "La comunidad educativa en general",
+                "Exclusivamente a estudiantes universitarios"
+            ],
+            correctAnswer: 2
+        },
+        {
+            question: "¿Cuál de los siguientes es un ejemplo del uso de NTIC en la educación?",
+            options: [
+                "Clases magistrales tradicionales sin recursos digitales",
+                "Fotocopias de guías de estudio",
+                "Uso exclusivo de tableros acrílicos",
+                "Aplicaciones interactivas y plataformas de realidad virtual"
+            ],
+            correctAnswer: 3
+        },
+        {
+            question: "¿Cuál es el objetivo del programa Colombia Aprende?",
+            options: [
+                "Fortalecer la calidad educativa a través de un acceso equitativo a información y conocimientos",
+                "Restringir el acceso a contenidos educativos solo en ciudades principales",
+                "Crear un mercado de recursos educativos",
+                "Reemplazar a los docentes con plataformas digitales"
+            ],
+            correctAnswer: 0
+        },
+        {
+            question: "Un beneficio directo de las NTIC en el aula es:",
+            options: [
+                "Reducir la motivación de los alumnos",
+                "Favorecer el aprendizaje personalizado y flexible",
+                "Limitar la participación de las familias",
+                "Eliminar las interacciones entre estudiantes"
+            ],
+            correctAnswer: 1
+        },
+        {
+            question: "Una característica central del portal Colombia Aprende es:",
+            options: [
+                "Excluir a la comunidad educativa rural",
+                "Limitar la participación a docentes universitarios",
+                "Brindar acceso gratuito a contenidos y recursos pedagógicos digitales",
+                "Reemplazar los planes de estudios oficiales"
+            ],
+            correctAnswer: 2
+        },
+        {
+            question: "El uso de plataformas como Moodle o Classroom en la educación corresponde a:",
+            options: [
+                "Estrategias de enseñanza",
+                "Recursos de las NTIC aplicados al aprendizaje virtual",
+                "Herramientas de evaluación únicamente",
+                "Métodos de control de asistencia escolar"
+            ],
+            correctAnswer: 1
+        },
+        {
+            question: "El programa Colombia Aprende se define como:",
+            options: [
+                "Un portal educativo que ofrece recursos digitales y comunidades de aprendizaje",
+                "Una red social de entretenimiento juvenil",
+                "Un sistema de control de asistencia escolar en línea",
+                "Una plataforma para docentes enfocada únicamente en estudiantes"
+            ],
+            correctAnswer: 0
+        },
+        {
+            question: "El diseño de actividades didácticas con NTIC debe orientarse a:",
+            options: [
+                "El aislamiento de los estudiantes en la virtualidad",
+                "La memorización de datos sin análisis",
+                "El aumento de tareas repetitivas en línea",
+                "El desarrollo de competencias digitales y pensamiento crítico"
+            ],
+            correctAnswer: 3
+        },
+        {
+            question: "¿Por qué las NTIC son útiles en la didáctica educativa?",
+            options: [
+                "Porque reducen los procesos de evaluación",
+                "Porque permiten metodologías activas, participación y acceso a diversos contenidos",
+                "Porque sustituyen la función del docente en el aula",
+                "Porque garantizan que todos los estudiantes aprendan lo mismo al mismo ritmo"
+            ],
+            correctAnswer: 1
+        },
+        {
+            question: "¿Cuál es una de las razones pedagógicas para implementar NTIC en las aulas?",
+            options: [
+                "Permitir aprendizajes significativos mediante experiencias interactivas",
+                "Aumentar el uso de papel en las tareas escolares",
+                "Favorecer la uniformidad en los estilos de aprendizaje",
+                "Garantizar que solo el docente tenga acceso a la información"
+            ],
+            correctAnswer: 0
+        },
+        {
+            question: "El uso didáctico de las NTIC favorece:",
+            options: [
+                "El aprendizaje memorístico",
+                "La pasividad del estudiante",
+                "La construcción de conocimiento de forma activa",
+                "La repetición mecánica de contenidos"
+            ],
+            correctAnswer: 2
+        },
+        {
+            question: "Un docente que utiliza recursos multimedia, simuladores y juegos digitales está aprovechando las NTIC para:",
+            options: [
+                "Reducir la interacción en el aula",
+                "Reemplazar las explicaciones de los contenidos",
+                "Promover la desmotivación en los estudiantes",
+                "Integrar estrategias lúdicas y dinámicas al aprendizaje"
+            ],
+            correctAnswer: 3
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const nextButton = document.getElementById('next-button');
+    const scoreContainer = document.getElementById('score-container');
+    const scoreSpan = document.getElementById('score');
+    const totalQuestionsSpan = document.getElementById('total-questions');
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            showScore();
+            return;
+        }
+
+        const currentQuestion = questions[currentQuestionIndex];
+        questionText.textContent = `${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+        optionsContainer.innerHTML = '';
+        nextButton.style.display = 'none';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('div');
+            button.classList.add('option');
+            button.textContent = option;
+            button.addEventListener('click', () => selectOption(index, currentQuestion.correctAnswer));
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function selectOption(selectedIndex, correctAnswerIndex) {
+        const options = optionsContainer.querySelectorAll('.option');
+        if (selectedIndex === correctAnswerIndex) {
+            options[selectedIndex].classList.add('correct');
+            score++;
+        } else {
+            options[selectedIndex].classList.add('incorrect');
+            options[correctAnswerIndex].classList.add('correct');
+        }
+
+        options.forEach(option => {
+            option.style.pointerEvents = 'none';
+        });
+
+        nextButton.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        loadQuestion();
+    }
+
+    function showScore() {
+        questionText.style.display = 'none';
+        optionsContainer.style.display = 'none';
+        nextButton.style.display = 'none';
+        scoreContainer.style.display = 'block';
+        scoreSpan.textContent = score;
+        totalQuestionsSpan.textContent = questions.length;
+    }
+
+    nextButton.addEventListener('click', nextQuestion);
+    loadQuestion();
+</script>
+
+</body>
+</html>
